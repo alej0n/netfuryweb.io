@@ -1,0 +1,52 @@
+{
+    "interpretaciones": [
+        {
+            "nombre_plan": "GI Galactic-Defense",
+            "resumen_interpretacion": "Propuesta de valor de ultra-alta velocidad (1Gbps+) dirigida al segmento 'heavy user' y gamers. Posicionamiento premium con WiFi 6 y cableado físico. Ventaja: Paquete robusto con servicios digitales. Riesgo: El contrato de 36 meses es muy agresivo para el mercado masivo, pudiendo elevar la tasa de rechazo inicial."
+        },
+        {
+            "nombre_plan": "GI Initial-Defense",
+            "resumen_interpretacion": "Plan de entrada de alta velocidad (575Mbps) diseñado para capturar volumen. Gancho: Relación velocidad-precio competitiva. Riesgo: Tecnología WiFi 5 limita el aprovechamiento real de la banda ancha; la permanencia de 3 años es un desincentivo crítico en un segmento sensible al compromiso."
+        },
+        {
+            "nombre_plan": "GI Starter-Defense",
+            "resumen_interpretacion": "Equilibrio entre rendimiento y costo (850Mbps) con hardware premium. Posicionamiento como el 'mejor valor por dinero' para familias medianas. Gancho: WiFi 6 Premium. Riesgo: Alta dependencia de la vigencia promocional limitada, lo que requiere una ejecución de ventas muy rápida en abril."
+        },
+        {
+            "nombre_plan": "GI Home",
+            "resumen_interpretacion": "Producto core para el hogar digital estándar. Posicionamiento de conectividad pura sin servicios digitales adicionales para mantener el precio bajo. Gancho: WiFi 6 a precio de gama media. Riesgo: La falta de servicios digitales lo hace menos atractivo frente a planes Defense con poco diferencial de precio."
+        },
+        {
+            "nombre_plan": "PRO GI Initial",
+            "resumen_interpretacion": "Variante de bajo costo para el segmento profesional o teletrabajo básico. Gancho: El precio de entrada más agresivo del portafolio ($26.45). Riesgo: Equipo WiFi 5 y permanencia de 36 meses pueden generar insatisfacción técnica y legal a largo plazo."
+        },
+        {
+            "nombre_plan": "PRO GI Begginer",
+            "resumen_interpretacion": "Plan de productividad para pequeñas oficinas. Posicionamiento basado en la estabilidad del WiFi 6 Dual Band. Gancho: Balance óptimo de 800Mbps para entornos multitarea. Riesgo: Competencia directa con planes residenciales que ofrecen beneficios similares por menor precio."
+        },
+        {
+            "nombre_plan": "PRO GI Padawan",
+            "resumen_interpretacion": "Buque insignia del segmento profesional. Propuesta de valor basada en el máximo rendimiento (1.1Gbps). Gancho: Capacidad máxima de red con hardware dual-band. Riesgo: Barrera de entrada alta por precio e incertidumbre sobre el retorno de inversión del cliente ante 3 años de permanencia."
+        },
+        {
+            "nombre_plan": "PYME",
+            "resumen_interpretacion": "Línea dedicada al segmento B2B pequeño. Posicionamiento en confiabilidad y hardware superior. Gancho: Escalabilidad de 600 a 1100Mbps. Riesgo: Precios significativamente más altos que los planes residenciales similares sin una diferenciación clara en el SLA (Service Level Agreement) o soporte."
+        },
+        {
+            "nombre_plan": "Plan 100 Mbps",
+            "resumen_interpretacion": "Plan táctico de 'supervivencia' económica. Posicionamiento: 'Ajuste al bolsillo'. Gancho: El precio más bajo para entrada de fibra. Riesgo: Velocidad percibida como insuficiente para el estándar actual de consumo de video 4K."
+        },
+        {
+            "nombre_plan": "Plan 200 Mbps / 300 Mbps / 450 Mbps",
+            "resumen_interpretacion": "Gama media tradicional. Estrategia de escalonamiento de precios promocionales. Gancho: Facilidad de migración hacia arriba (upselling). Riesgo: Falta de beneficios de hardware (WiFi 6) frente a la línea GI, quedando como planes obsoletos tecnológicamente."
+        },
+        {
+            "nombre_plan": "Plan Prime / Supreme / Elite / Essential",
+            "resumen_interpretacion": "Estrategia de fidelización mediante incentivos no monetarios inmediatos. Ganchos: Instalación gratis, cuarta factura de regalo y hardware adicional. Riesgo: El 'precio indefinido' es una debilidad comercial crítica que genera desconfianza y posibles fricciones legales."
+        },
+        {
+            "nombre_plan": "Plan Hogar | Alfanet",
+            "resumen_interpretacion": "Plan de mantenimiento de marca o legado. Propuesta de valor genérica. Riesgo: La ausencia de términos claros y beneficios publicitados lo hace invisible frente a la competencia agresiva del resto del portafolio."
+        }
+    ]
+}

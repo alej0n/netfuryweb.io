@@ -1,0 +1,6 @@
+[ai]
+provider = "gemini"
+model = "models/gemini-flash-latest"
+
+[limits]
+max_llm_calls = 100

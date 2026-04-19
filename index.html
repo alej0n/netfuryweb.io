@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benchmark 360 | Auditoría ISP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Colores Base */
+            --bg-deep: #000000;      /* Negro puro */
+            --bg-night: #0a0e17;     /* Azul noche muy oscuro para estructura */
+            --orange: #F97316;       /* 10% Energía */
+            --orange-glow: #FF8A1C;
+            --gold: #F5B942;
+            --blue-data: #38BDF8;
+            --white-soft: #F8FAFC;
+            --gray-text: #94A3B8;
+
+            /* Semánticos */
+            --primary: var(--orange);
+            --secondary: var(--gold);
+            --card-bg: rgba(10, 14, 23, 0.8); /* Fondo de tarjeta muy oscuro */
+            --text-main: var(--white-soft);
+            --text-dim: var(--gray-text);
+            --success: #10B981;
+            --danger: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 0% 0%, #0a0e17 0%, #000000 100%);
+        }
+
+        .background-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--orange) 0%, transparent 70%);
+            filter: blur(120px);
+            opacity: 0.08;
+            border-radius: 50%;
+            animation: move 25s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) scale(1); }
+            to { transform: translate(30%, 20%) scale(1.2); }
+        }
+
+        header {
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(245, 185, 66, 0.05);
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header-text h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.1rem;
+        }
+
+        .header-logo {
+            max-height: 100px;
+            width: auto;
+            filter: drop-shadow(0 0 20px rgba(249, 115, 22, 0.1));
+            -webkit-mask-image: radial-gradient(circle, black 50%, transparent 95%);
+            mask-image: radial-gradient(circle, black 50%, transparent 95%);
+        }
+
+        header p {
+            color: var(--text-dim);
+            font-weight: 300;
+            font-size: 0.95rem;
+            max-width: 600px;
+        }
+
+        main {
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.2rem 1.2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--orange);
+            opacity: 0.5;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(249, 115, 22, 0.3);
+            background: rgba(17, 24, 39, 0.9);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .stat-card h3 {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .stat-card .value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--white-soft);
+        }
+
+        .table-container {
+            background: var(--bg-night);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 1.5rem 1.2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--bg-deep);
+            cursor: pointer;
+        }
+
+        th:hover {
+            color: var(--gold);
+        }
+
+        td {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            font-size: 1rem;
+            color: rgba(248, 250, 252, 0.9);
+        }
+
+        tr:hover td {
+            background: rgba(249, 115, 22, 0.03);
+            color: var(--white-soft);
+        }
+
+        .brand-badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--blue-data);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .residual-vas {
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .residual-plus {
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--orange-glow);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+        }
+
+        .residual-minus {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 1.1rem;
+            margin: 0 6px;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .feature-icon:hover {
+            transform: scale(1.3);
+        }
+
+        .feature-on { 
+            opacity: 1; 
+            filter: drop-shadow(0 0 8px var(--orange-glow)); 
+        }
+        
+        .feature-off { 
+            opacity: 0.1; 
+            grayscale: 100%; 
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-msg {
+            color: var(--danger);
+            text-align: center;
+            padding: 2rem;
+            font-weight: bold;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.8rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* --- Estilos del Modal --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.2); /* Oscurecimiento mínimo */
+            backdrop-filter: blur(3px); /* Desenfoque mínimo */
+            -webkit-backdrop-filter: blur(3px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--bg-night);
+            width: 90%;
+            max-width: 600px;
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(245, 185, 66, 0.2);
+            box-shadow: 0 0 50px rgba(249, 115, 22, 0.15);
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .modal-body {
+            color: var(--white-soft);
+            line-height: 1.7;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border: none;
+            color: var(--text-dim);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--danger);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .btn-analysis {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(245, 185, 66, 0.1));
+            color: var(--gold);
+            border: 1px solid rgba(245, 185, 66, 0.3);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-analysis:hover {
+            background: var(--orange);
+            color: white;
+            box-shadow: 0 0 15px var(--orange-glow);
+            border-color: var(--orange-glow);
+            transform: translateY(-2px);
+        }
+
+        .btn-analysis:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            filter: grayscale(1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-blobs">
+        <div class="blob" style="top: 10%; left: 10%;"></div>
+        <div class="blob" style="bottom: 10%; right: 10%; animation-delay: -5s;"></div>
+    </div>
+
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <header>
+        <div class="header-text">
+            <h2>Netfury Dashboard</h2>
+            <p>Auditoría de Valor Agregado & Costo Residual de Servicios (VAS)</p>
+        </div>
+        <img src="logoNeftury.jpeg" alt="Netfury Logo" class="header-logo">
+    </header>
+
+    <main>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Planes</h3>
+                <div class="value" id="stat-total-plans">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Marcas Líderes</h3>
+                <div class="value" id="stat-brands">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Velocidad Promedio</h3>
+                <div class="value" id="stat-avg-speed">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Costo Promedio Mbps</h3>
+                <div class="value" id="stat-avg-cost">-</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="benchmarkTable">
+                <thead>
+                    <tr>
+                        <th onclick="sortTable(0)">Marca ↕</th>
+                        <th onclick="sortTable(1)">Plan ↕</th>
+                        <th onclick="sortTable(2)">Mbps ↕</th>
+                        <th onclick="sortTable(3)">Precio ↕</th>
+                        <th onclick="sortTable(4)" class="tooltip">
+                            Residual VAS ↕
+                            <span class="tooltiptext">Diferencia entre el precio real y el costo teórico de conectividad básica. Un valor positivo indica servicios extra incluidos.</span>
+                        </th>
+                         <th>Servicios Incluidos</th>
+                         <th>Inteligencia</th>
+                     </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data injected here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Modal de Análisis -->
+        <div id="analysisModal" class="modal-overlay" onclick="closeModal(event)">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <div class="modal-header">
+                    <h2 id="modalTitle">Análisis Estratégico</h2>
+                </div>
+                <div class="modal-body" id="modalText">
+                    Cargando análisis...
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let rawData = [];
+        let interpretations = {};
+
+        async function init() {
+            try {
+                // Fetch data in parallel
+                const [plansResponse, aiResponse] = await Promise.all([
+                    fetch('benchmark_industria.json'),
+                    fetch('interpretaciones_planes.json')
+                ]);
+
+                if (!plansResponse.ok) throw new Error('No se pudo cargar benchmark_industria.json');
+                
+                rawData = await plansResponse.json();
+                
+                if (aiResponse.ok) {
+                    const aiData = await aiResponse.json();
+                    // Map by name for fast lookup
+                    aiData.interpretaciones.forEach(item => {
+                        interpretations[item.nombre_plan] = item.resumen_interpretacion;
+                    });
+                }
+                
+                renderDashboard(rawData);
+                
+                document.getElementById('loading').style.opacity = '0';
+                setTimeout(() => document.getElementById('loading').style.display = 'none', 500);
+            } catch (error) {
+                console.error(error);
+                document.body.innerHTML = `<div class="error-msg">Error: ${error.message}<br>Revisa los archivos de datos.</div>`;
+            }
+        }
+
+        function renderDashboard(data) {
+            // Filter invalid data
+            const validData = data.filter(d => d.precio_plan != null && d.velocidad_download_mbps != null && d.velocidad_download_mbps > 0);
+            
+            // Metrics calculation
+            const brands = [...new Set(validData.map(d => d.marca))];
+            const avgSpeed = validData.reduce((acc, curr) => acc + curr.velocidad_download_mbps, 0) / validData.length;
+            const avgCostMbps = validData.reduce((acc, curr) => acc + (curr.precio_plan / curr.velocidad_download_mbps), 0) / validData.length;
+
+            document.getElementById('stat-total-plans').innerText = validData.length;
+            document.getElementById('stat-brands').innerText = brands.length;
+            document.getElementById('stat-avg-speed').innerText = `${Math.round(avgSpeed)} Mbps`;
+            document.getElementById('stat-avg-cost').innerText = `$${avgCostMbps.toFixed(4)}`;
+
+            // Brand-specific benchmarks for the residual calculation
+            const brandBenchmarks = {};
+            brands.forEach(brand => {
+                const brandPlans = validData.filter(d => d.marca === brand);
+                const avg = brandPlans.reduce((acc, curr) => acc + (curr.precio_plan / curr.velocidad_download_mbps), 0) / brandPlans.length;
+                brandBenchmarks[brand] = avg;
+            });
+
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = '';
+
+            validData.forEach(plan => {
+                const benchmark = brandBenchmarks[plan.marca];
+                const theoreticalConnectivity = plan.velocidad_download_mbps * benchmark;
+                const residualVAS = plan.precio_plan - theoreticalConnectivity;
+
+                const hasCategory = (cat) => {
+                    return Object.values(plan.pys_adicionales_detalle || {}).some(val => val.categoria === cat);
+                };
+
+                const tr = document.createElement('tr');
+                
+                const residualClass = residualVAS > 0 ? 'residual-plus' : 'residual-minus';
+                const residualSymbol = residualVAS > 0 ? '+' : '';
+                
+                 tr.innerHTML = `
+                    <td><span class="brand-badge">${plan.marca}</span></td>
+                    <td><strong>${plan.nombre_plan}</strong></td>
+                    <td>${plan.velocidad_download_mbps} <span style="opacity:0.5; font-size:0.8rem">Mbps</span></td>
+                    <td>$${plan.precio_plan.toFixed(2)}</td>
+                    <td><span class="residual-vas ${residualClass}">${residualSymbol}$${residualVAS.toFixed(2)}</span></td>
+                    <td>
+                        <span class="feature-icon ${hasCategory('streaming') ? 'feature-on' : 'feature-off'}" title="Streaming">📺</span>
+                        <span class="feature-icon ${hasCategory('seguridad') ? 'feature-on' : 'feature-off'}" title="Seguridad">🛡️</span>
+                        <span class="feature-icon ${hasCategory('conectividad') ? 'feature-on' : 'feature-off'}" title="Conectividad">🌐</span>
+                        <span class="feature-icon ${hasCategory('soporte') ? 'feature-on' : 'feature-off'}" title="Soporte">🛠️</span>
+                    </td>
+                    <td>
+                        <button class="btn-analysis" onclick="showAnalysis('${plan.nombre_plan.replace(/'/g, "\\'")}')">
+                            Ver Análisis
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function showAnalysis(planName) {
+            const modal = document.getElementById('analysisModal');
+            const title = document.getElementById('modalTitle');
+            const text = document.getElementById('modalText');
+            
+            // Try match
+            let analysis = interpretations[planName];
+            
+            // Fuzzy match for grouped names like "Plan Prime / Supreme..."
+            if (!analysis) {
+                const entry = Object.entries(interpretations).find(([key]) => key.includes(planName));
+                if (entry) analysis = entry[1];
+            }
+
+            title.innerText = `Análisis: ${planName}`;
+            text.innerText = analysis || "Análisis estratégico no disponible para este plan específico.";
+            
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+        }
+
+        function closeModal(event) {
+            const modal = document.getElementById('analysisModal');
+            modal.classList.remove('active');
+            setTimeout(() => modal.style.display = 'none', 300);
+        }
+
+        function sortTable(n) {
+            const table = document.getElementById("benchmarkTable");
+            let switching = true;
+            let dir = "asc"; 
+            let switchcount = 0;
+            
+            while (switching) {
+                switching = false;
+                const rows = table.rows;
+                for (let i = 1; i < (rows.length - 1); i++) {
+                    let shouldSwitch = false;
+                    let x = rows[i].getElementsByTagName("TD")[n];
+                    let y = rows[i + 1].getElementsByTagName("TD")[n];
+                    
+                    let xValue = x.innerText.toLowerCase().replace('$', '').replace(' mbps', '');
+                    let yValue = y.innerText.toLowerCase().replace('$', '').replace(' mbps', '');
+                    
+                    // Numeric sort if possible
+                    if (!isNaN(parseFloat(xValue)) && !isNaN(parseFloat(yValue))) {
+                        xValue = parseFloat(xValue);
+                        yValue = parseFloat(yValue);
+                    }
+
+                    if (dir == "asc") {
+                        if (xValue > yValue) {
+                            shouldSwitch = true;
+                            break;
+                        }
+                    } else if (dir == "desc") {
+                        if (xValue < yValue) {
+                            shouldSwitch = true;
+                            break;
+                        }
+                    }
+                }
+                if (shouldSwitch) {
+                    rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                    switching = true;
+                    switchcount ++;      
+                } else {
+                    if (switchcount == 0 && dir == "asc") {
+                        dir = "desc";
+                        switching = true;
+                    }
+                }
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
